@@ -1,0 +1,121 @@
+{
+  "id": "ascend-codearts-live-demo",
+  "title": {
+    "zh": "用 CodeArts Agent 在昇腾上部署大模型",
+    "en": "Deploy an LLM on Ascend with CodeArts Agent"
+  },
+  "brandLabel": "HUAWEI CLOUD",
+  "footer": "CodeArts Agent  /  ModelArts  /  Qwen3-0.6B",
+  "chapters": [
+    {
+      "label": {
+        "zh": "Live Demo 说明",
+        "en": "Live Demo Overview"
+      },
+      "section": {
+        "zh": "Live Demo 说明",
+        "en": "Live Demo Overview"
+      }
+    },
+    {
+      "label": {
+        "zh": "部署实践",
+        "en": "Deployment lab"
+      },
+      "section": {
+        "zh": "部署实践",
+        "en": "Deployment lab"
+      }
+    },
+    {
+      "label": {
+        "zh": "录屏回放",
+        "en": "Recording"
+      },
+      "section": {
+        "zh": "录屏回放",
+        "en": "Recording"
+      }
+    },
+    {
+      "label": {
+        "zh": "附录",
+        "en": "Appendix"
+      },
+      "section": {
+        "zh": "附录",
+        "en": "Appendix"
+      }
+    }
+  ],
+  "slides": [
+    {
+      "id": "cover",
+      "type": "cover",
+      "section": "开场",
+      "title": {
+        "zh": "用 CodeArts Agent\n在昇腾上部署大模型",
+        "en": "Deploy an LLM on Ascend with CodeArts Agent"
+      },
+      "eyebrow": "",
+      "tagline": "",
+      "background": "云山"
+    },
+    {
+      "id": "architecture",
+      "type": "custom",
+      "section": {
+        "zh": "Live Demo 说明",
+        "en": "Live Demo Overview"
+      },
+      "title": {
+        "zh": "Live Demo 说明",
+        "en": "Live Demo Overview"
+      },
+      "eyebrow": "",
+      "fragment": "content/architecture.html"
+    },
+    {
+      "id": "live-demo",
+      "type": "custom",
+      "section": {
+        "zh": "部署实践",
+        "en": "Deployment lab"
+      },
+      "title": {
+        "zh": "10Mins Qwen3-0.6B 部署实践",
+        "en": "Qwen3-0.6B Deployment Lab · 10 min"
+      },
+      "eyebrow": "",
+      "fragment": "content/live-demo.html"
+    },
+    {
+      "id": "recording",
+      "type": "custom",
+      "section": {
+        "zh": "录屏回放",
+        "en": "Recording"
+      },
+      "title": {
+        "zh": "从批准部署到首次对话",
+        "en": "From approval to the first chat reply"
+      },
+      "eyebrow": "",
+      "fragment": "content/recording.html"
+    },
+    {
+      "id": "appendix",
+      "type": "custom",
+      "section": {
+        "zh": "附录",
+        "en": "Appendix"
+      },
+      "title": {
+        "zh": "完整部署流程与本次演示",
+        "en": "Full deployment workflow and live steps"
+      },
+      "eyebrow": "",
+      "fragment": "content/appendix.html"
+    }
+  ]
+}

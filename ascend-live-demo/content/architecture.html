@@ -1,0 +1,127 @@
+<div class="architecture-layout">
+  <div class="architecture-map" data-architecture>
+    <div class="arch-cloud">
+      <div class="arch-cloud-heading">
+        <span class="arch-cloud-brand">
+          <img src="assets/huawei-cloud-mark.png" alt="">
+          <strong data-en-text="Huawei Cloud">华为云</strong>
+        </span>
+        <span class="arch-cloud-region" data-en-text="Hong Kong · ap-southeast-1">香港 · ap-southeast-1</span>
+      </div>
+    </div>
+
+    <div class="arch-node arch-modelarts">
+      <img class="arch-product-icon" src="assets/modelarts-logo.png" alt="">
+      <div><strong>ModelArts</strong><span data-en-text="Online service and gateway">在线服务与推理网关</span></div>
+    </div>
+    <div class="arch-node arch-swr">
+      <img class="arch-service-icon" src="assets/swr-icon.png" alt="">
+      <div><strong>SWR</strong><span data-en-text="Container image">容器镜像</span></div>
+    </div>
+    <div class="arch-node arch-obs">
+      <img class="arch-service-icon" src="assets/obs-icon.png" alt="">
+      <div><strong>OBS</strong><span data-en-text="Weights and scripts">权重和脚本</span></div>
+    </div>
+    <div class="arch-node arch-compute">
+      <img class="arch-product-icon arch-chip" src="assets/ascend-910b-chip.png" alt="">
+      <div><strong data-en-text="Ascend 910B">昇腾 910B</strong><span>vLLM-Ascend</span></div>
+    </div>
+    <div class="arch-node arch-agent">
+      <img class="arch-product-icon" src="assets/codearts-agent-icon.png" alt="">
+      <div><strong>CodeArts Agent</strong><span data-en-text="Plans and deploys">规划并发起部署</span></div>
+    </div>
+    <div class="arch-tools" role="group" aria-label="CodeArts Agent 部署工具" data-en-aria-label="CodeArts Agent deployment tools">
+      <span class="arch-tool" title="提供部署流程" data-en-title="Defines the deployment workflow">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5zM12 2.5v3h3M7.5 9h5m-5 3h5"/></svg>
+        Skills
+      </span>
+      <span class="arch-tool" title="调用 ModelArts API" data-en-title="Calls the ModelArts API">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="2"/><path d="m5.5 7.5 2.5 2.5-2.5 2.5m5 0h3.5"/></svg>
+        KooCLI
+      </span>
+    </div>
+    <div class="arch-node arch-chatbot">
+      <svg class="arch-symbol" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 6h16a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-9l-6 4v-4H8a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4zM10 12h12m-12 5h8"/>
+      </svg>
+      <div><strong>Chatbot</strong><span data-en-text="Local demo">本地演示应用</span></div>
+    </div>
+
+    <svg class="arch-lines" viewBox="0 0 935 590" aria-hidden="true">
+      <g class="arch-flow arch-flow-deploy">
+        <path class="arch-stroke" d="M136 445V346"/>
+        <path d="M130 355l6-9 6 9"/>
+        <path class="arch-pulse" d="M-9-5 2 0l-11 5 4-5z">
+          <animateMotion path="M136 438V351" dur="1.55s" begin="0s" repeatCount="indefinite" rotate="auto"/>
+        </path>
+      </g>
+      <g class="arch-flow arch-flow-inference">
+        <path class="arch-stroke" d="M301 282H593 M753 442V399H249V346"/>
+        <path d="M310 276l-9 6 9 6m274-12 9 6-9 6M243 355l6-9 6 9m492 78 6 9 6-9"/>
+        <path class="arch-pulse" d="M-9-5 2 0l-11 5 4-5z">
+          <animateMotion path="M307 282H585" dur="2.35s" begin="0s" repeatCount="indefinite" rotate="auto"/>
+        </path>
+        <path class="arch-pulse" d="M-9-5 2 0l-11 5 4-5z">
+          <animateMotion path="M585 282H307" dur="2.35s" begin="-1.175s" repeatCount="indefinite" rotate="auto"/>
+        </path>
+        <path class="arch-pulse" d="M-9-5 2 0l-11 5 4-5z">
+          <animateMotion path="M753 438V399H249V354" dur="3.5s" begin="0s" repeatCount="indefinite" rotate="auto"/>
+        </path>
+        <path class="arch-pulse" d="M-9-5 2 0l-11 5 4-5z">
+          <animateMotion path="M249 354V399H753V438" dur="3.5s" begin="-1.75s" repeatCount="indefinite" rotate="auto"/>
+        </path>
+      </g>
+      <g class="arch-flow arch-flow-assets">
+        <path class="arch-stroke" d="M665 155v44m168-44v44"/>
+        <path d="M659 190l6 9 6-9m156 0 6 9 6-9"/>
+        <path class="arch-pulse" d="M-9-5 2 0l-11 5 4-5z">
+          <animateMotion path="M665 157v37" dur="1.25s" begin="0s" repeatCount="indefinite" rotate="auto"/>
+        </path>
+        <path class="arch-pulse" d="M-9-5 2 0l-11 5 4-5z">
+          <animateMotion path="M833 157v37" dur="1.25s" begin="-0.43s" repeatCount="indefinite" rotate="auto"/>
+        </path>
+      </g>
+    </svg>
+
+    <span class="arch-label arch-provision arch-flow arch-flow-deploy">
+      <span data-en-text="Provision">创建资源</span>
+      <span data-en-text="and deploy">进行部署</span>
+    </span>
+    <span class="arch-label arch-serving arch-flow arch-flow-inference" data-en-text="Inference traffic">推理请求与回复</span>
+    <span class="arch-label arch-chat-api arch-flow arch-flow-inference" data-en-text="OpenAI-compatible API">OpenAI 兼容 API</span>
+    <span class="arch-label arch-asset-read arch-flow arch-flow-assets" data-en-text="Pull and mount">拉取与挂载</span>
+
+    <div class="arch-legend" role="group" aria-label="高亮架构链路" data-en-aria-label="Highlight a path">
+      <button class="arch-key arch-key-deploy" type="button" data-arch-highlight="deploy" aria-pressed="false"><span data-en-text="Deployment">部署</span></button>
+      <button class="arch-key arch-key-inference" type="button" data-arch-highlight="inference" aria-pressed="false"><span data-en-text="Inference">推理调用</span></button>
+      <button class="arch-key arch-key-assets" type="button" data-arch-highlight="assets" aria-pressed="false"><span data-en-text="Assets">资产载入</span></button>
+    </div>
+  </div>
+
+  <aside class="architecture-values">
+    <section class="architecture-summary">
+      <h3 data-en-text="What the demo shows">演示内容</h3>
+      <p data-en-text="Deploy an LLM on Ascend with CodeArts Agent and ModelArts. Test the reply in a local Chatbot.">用 CodeArts Agent 在 ModelArts 上基于昇腾部署 LLM，通过本地 Chatbot 验证模型回复。</p>
+    </section>
+    <section class="architecture-benefits">
+      <h3 data-en-text="Compared with manual deployment">相比手动部署</h3>
+      <ul>
+        <li>
+          <h4 data-en-text="Easy to get started">容易上手</h4>
+          <p><strong data-en-text="Manual">手动</strong><span data-en-text="Check specs, mounts, and probes.">查规格、核对挂载和探针。</span></p>
+          <p><strong class="agent-label">Agent</strong><span data-en-text="The skill drafts a plan.">按 Skill 给出部署方案。</span></p>
+        </li>
+        <li>
+          <h4 data-en-text="Save time">高效节约</h4>
+          <p><strong data-en-text="Manual">手动</strong><span data-en-text="Configure, poll, and test the API.">填配置、查状态、测接口。</span></p>
+          <p><strong class="agent-label">Agent</strong><span data-en-text="Deploy and verify after approval.">批准后代部署、跟踪、验证。</span></p>
+        </li>
+        <li>
+          <h4 data-en-text="Reusable workflow">流程可复用</h4>
+          <p><strong data-en-text="Manual">手动</strong><span data-en-text="Repeat the runbook steps.">按文档再走一遍。</span></p>
+          <p><strong class="agent-label">Agent</strong><span data-en-text="Reuse the skill and project rules.">复用 Skill 和项目约定。</span></p>
+        </li>
+      </ul>
+    </section>
+  </aside>
+</div>
