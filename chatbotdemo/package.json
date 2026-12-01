@@ -1,0 +1,9 @@
+{
+  "name": "chatbotdemo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "极简现代化 chatbot 前后端 demo，接入任意 OpenAI 兼容模型端点",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

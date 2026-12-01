@@ -1,0 +1,17 @@
+# IDE / local tooling
+.codeartsdoer/
+.agents/
+.arts/
+.security/
+.DS_Store
+
+# deps & logs
+node_modules/
+*.log
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.pem
