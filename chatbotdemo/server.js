@@ -63,6 +63,7 @@ function publicConfig() {
     temperature: m.temperature != null ? m.temperature : 0.7,
     maxTokens: m.maxTokens != null ? m.maxTokens : 1024,
     stream: m.stream !== false,
+    extraBody: m.extraBody && typeof m.extraBody === 'object' && !Array.isArray(m.extraBody) ? m.extraBody : {},
     hasApiKey: !!(m.apiKey && String(m.apiKey).trim())
   };
 }
@@ -99,13 +100,17 @@ function handleChat(req, res) {
 
     const useStream = m.stream !== false && payload.stream !== false;
 
-    const reqBody = JSON.stringify({
+    const reqBodyObj = {
       model: m.model,
       messages: finalMessages,
       temperature: m.temperature != null ? m.temperature : 0.7,
       max_tokens: m.maxTokens != null ? m.maxTokens : 1024,
       stream: useStream
-    });
+    };
+    if (m.extraBody && typeof m.extraBody === 'object' && !Array.isArray(m.extraBody)) {
+      Object.assign(reqBodyObj, m.extraBody);
+    }
+    const reqBody = JSON.stringify(reqBodyObj);
 
     let target;
     try {
@@ -217,7 +222,8 @@ function handleConfigPost(req, res) {
       systemPrompt,
       temperature,
       maxTokens,
-      stream
+      stream,
+      extraBody: m.extraBody && typeof m.extraBody === 'object' && !Array.isArray(m.extraBody) ? m.extraBody : {}
     };
 
     try {

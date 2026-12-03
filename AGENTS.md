@@ -22,13 +22,29 @@
 
 - 不要重新下载权重、不要重新制作镜像、不要重写启动/健康检查脚本。
 
-## 3. 部署注意点
+## 3. 部署流程与注意点（按阶段）
 
-- 优先用 hcloud 原生 `ModelArts CreateInferService`（AK/SK 签名）直接部署；**不要走"先取 IAM token 再手动调 REST"的老路**（技能正文此结论已过时，仅 hcloud 老版本才需回退 token）
-- 1 卡规格用 `modelarts.bm.arm.24u.192g.npu.1d910b`；查规格 `ListInferClusterFlavors` 必须加 `--limit=100 --offset=0`（默认 size=10 会截断 bm 规格，误用 vm 变体会报 `ModelArts.8084`）
-- 服务端口 `8080`；请求体开公网 `internet_access_enable: true`；`deploy_timeout_minutes: 300`
-- 健康检查：`failure_threshold=300`、`initial_delay_seconds=300`、`period_seconds=60`
-- 调用走 `http://<ip>/v2/infer/<service_id>/v1/...`（对外 80 端口 + 网关前缀，裸 `/v1` 会 404）
-- Qwen3 默认开启思考模式，调用时加 `chat_template_kwargs.enable_thinking: false`
-- KooCLI 参数一律用等号，如 `--cli-profile=hwapac`
-- 服务进入 RUNNING 即按实例时长计费，演示结束后及时停止或删除
+### 3.1 环境与前置检查
+
+- 运行环境按第 1 节、云上资产按第 2 节；复用既有镜像/权重/脚本，勿重建。
+- 确认公共池 1 卡规格：`flavor=modelarts.bm.arm.24u.192g.npu.1d910b`（必需）+ `pool_resource_flavor=modelarts.bm.npu.arm.8snt9b2.d.c001`（与 v2/v3 实测一致，未单独验证是否必需），且**不传 pool_id**（公共池）。查规格用 `ListInferClusterFlavors`，必须带 `--limit=100 --offset=0`（默认 size=10 会截断 bm 规格，误用 vm 变体会报 `8084`）。
+- KooCLI 参数一律用等号，如 `--cli-profile=hwapac`。
+
+### 3.2 创建在线服务（CreateInferService）
+
+- 创建服务用 hcloud 原生 `CreateInferService`（AK/SK 签名，`--cli-profile=hwapac`）直接调用即可；hcloud ≥7.3.12 已原生支持，**无需**先取 IAM token 再手调 REST（技能正文那条"不支持"是过时结论，仅 hcloud 老版本才回退）。
+- 请求体顶层放 `workspace_id`（否则报 `8179`）；`group_configs[]` 需带 `name`/`weight`/`count`/`model`/`secret_type=agency`。
+- 组级字段要一次带齐：`deploy_type=MULTI`、`framework=COMMON`、`schedule_strategy=HIGH_AVAILABILITY`、`advanced_config{port=8080,protocol=HTTP,deploy_timeout_minutes=300,upgrade_config.type=ROLLING}`；缺少时平台会误报 `6404 logic cluster 'null'` 或 `8084 No available resource`，遇到这两种错误先补齐这些字段，不要误判为集群/规格不可用。
+- 端口与超时：服务端口 `8080`；开公网 `internet_access_enable: true`；`deploy_timeout_minutes=300`；`service_limit.request_timeout=300`（平台默认 30s 会掐断慢请求）。
+- 健康检查：`failure_threshold=300`、`initial_delay_seconds=300`、`period_seconds=60`。
+- 镜像必须 arm64：`amd64` 会容器 `ExitCode 1`、事件 `already present on machine`（非启动脚本问题）。
+
+### 3.3 等待就绪与调用验证
+
+- 轮询服务状态直到 `RUNNING`（通常约 6 分钟）。
+- 调用走 `http://<ip>/v2/infer/<service_id>/v1/...`（对外 80 端口 + 网关前缀，裸 `/v1` 会 404）。
+
+### 3.4 查询、删除等接口约定
+
+- 查询服务用 `ListInferServices`（无 `ListServices`）；删除用 `BatchDeleteInferServices --service_ids.1=…`；`--cli-jsonInput` 键名是驼峰。
+- 接口职责区分：推理规格用 `ListInferClusterFlavors`；`ListFlavors` 是 **Notebook 专用**（拿去建服务会报 `8084`）；`ListPools` 公共池返回空属正常；`ListAuthoringClusters --scope=INFER` 仅返回 DEDICATED

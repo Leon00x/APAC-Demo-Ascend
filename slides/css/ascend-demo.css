@@ -269,11 +269,18 @@
 .arch-compute {
   left: 603px;
   width: 307px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding-block: 10px;
+  text-align: center;
 }
 
-.arch-compute .arch-chip {
-  width: 79px;
-  height: 79px;
+.arch-server {
+  flex: none;
+  width: 244px;
+  height: 40px;
+  object-fit: contain;
 }
 
 .arch-swr,

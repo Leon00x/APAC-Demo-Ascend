@@ -4,7 +4,7 @@
 - [README.md](../../README.md) 和 [AGENTS.md](../../AGENTS.md) 提供部署区域、规格、云上资产和 hcloud 方式。
 - [guide.md](../../guide.md) 提供已记录的部署结果、调用路径与响应验收条件。
 - [chatbotdemo/README.md](../../chatbotdemo/README.md) 提供 Chatbot 配置、SSE 流式回复和思考模式参数。
-- 架构图的 CodeArts Agent 图标和昇腾 910B 芯片图复用 [huaweiaislides 素材](https://github.com/Leon00x/huaweiaislides/tree/f37037d7a5c61c64da05235033fe854afafbe13c/ppts/huaweicodearts/assets)，源文件为 `codearts-agent-icon.png` 和 `chip-a2.png`，裁去透明留白后按演示尺寸保存。ModelArts 图标来自本项目的 `chatbotdemo/public/assets/modelarts-logo.png`。Chatbot 使用功能示意图标。
+- 架构图的 CodeArts Agent 图标和 Huawei NPU 的服务器机柜图复用 [huaweiaislides 素材](https://github.com/Leon00x/huaweiaislides/tree/f37037d7a5c61c64da05235033fe854afafbe13c/ppts/huaweicodearts/assets) 中的 `codearts-agent-icon.png` 和 `server.png`，裁去透明留白后按演示尺寸保存。ModelArts 图标来自本项目的 `chatbotdemo/public/assets/modelarts-logo.png`。Chatbot 使用对话示意图标。
 - SWR、OBS 使用华为云产品图标，原始素材为 [SWR PNG](https://res-static.hc-cdn.cn/cloudbu-site/public/new-product-icon/Containers/SWR.png) 和 [OBS PNG](https://res-static.hc-cdn.cn/cloudbu-site/public/new-product-icon/Storage/OBS.png)。
 - 架构图云区域标题使用 [华为云官网图标](https://www.huaweicloud.com/favicon.ico) 的红色标识，原尺寸转为透明 PNG。
 

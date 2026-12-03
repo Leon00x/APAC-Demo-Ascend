@@ -638,6 +638,7 @@
         title: '昇腾聊天机器人',
         emptyTitle: '今天想聊点什么？',
         emptySubtitle: '基于你部署好的模型，实时流式对话。',
+        newChat: '新聊天',
         placeholder: '输入消息，Enter 发送，Shift + Enter 换行',
         footer: '模型输出由 AI 生成，请自行甄别。',
         you: '你',
@@ -689,6 +690,7 @@
         title: 'Ascend ChatBot Demo',
         emptyTitle: 'What would you like to chat about?',
         emptySubtitle: 'Real-time streaming chat with your deployed model.',
+        newChat: 'New chat',
         placeholder: 'Type a message. Enter to send, Shift + Enter for newline',
         footer: 'AI-generated content. Please verify important information.',
         you: 'You',
@@ -873,6 +875,12 @@
     }
 
     /* ---------- rendering ---------- */
+    sessionListEl.addEventListener('click', (e) => {
+      const item = e.target.closest('.session-item');
+      if (!item || !item.dataset.id) return;
+      switchSession(item.dataset.id);
+    });
+
     function renderSessionList() {
       sessionListEl.innerHTML = '';
       sessions.forEach((s) => {
@@ -895,7 +903,7 @@
 
         item.appendChild(title);
         item.appendChild(del);
-        item.addEventListener('click', () => switchSession(s.id));
+
         sessionListEl.appendChild(item);
       });
     }
