@@ -2,9 +2,6 @@
 .*/
 .DS_Store
 
-# Local presentation outline
-/ppt.md
-
 # deps & logs
 node_modules/
 *.log
