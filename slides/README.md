@@ -4,10 +4,7 @@
 
 ## 接入 P3 录屏
 
-1. 把 MP4 和封面图放到 `assets/`。
-2. 在 `content/recording.html` 中，把 `data-recording-src` 和 `data-recording-poster` 填为相对项目根目录的路径，例如 `assets/demo.mp4` 和 `assets/demo-poster.jpg`。封面图可选。
-3. 按视频顺序填写三个章节按钮的 `data-recording-time`，单位为秒，允许小数。第一个章节通常填 `0`，其余时间取各片段实际起点。
-4. 运行 `npm run build` 后打开第四页，点击播放并检查章节高亮、跳转和离页暂停。未填写视频路径时，页面显示可切换的章节预览。
+把视频命名为 `demo.mp4`，放到要打开的 HTML 文件旁边。项目根目录的 `Guidance.html` 读取根目录的 `demo.mp4`。预览 `slides/index.html` 时，视频放在 `slides/` 下。打开第四页即可使用播放器控制播放、拖动进度和全屏。
 
 ## 只改内容
 
