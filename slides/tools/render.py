@@ -47,6 +47,26 @@ def tag(name,value,attrs=''):
  zh=text(value)
  return f'<{name}{attrs}{english_data("en-text",value)}>{zh}</{name}>'
 
+def cover_heading(title,icon):
+ if not icon:return tag('h1',title)
+ image,anchor=icon['image'],icon['before']
+ if not re.fullmatch(r'assets/[A-Za-z0-9_-]+\.(png|jpg|jpeg|svg|webp)',image) or not (ROOT/image).is_file():
+  raise ValueError('Cover title icon must be an existing local asset')
+ if not anchor:raise ValueError('Cover title icon requires a title phrase')
+ if isinstance(title,dict):
+  parts={lang:value.partition(anchor) for lang,value in title.items()}
+  if any(not part[1] for part in parts.values()):
+   raise ValueError('Cover title icon phrase must appear in both languages')
+  before={lang:part[0] for lang,part in parts.items()}
+  after={lang:part[2] for lang,part in parts.items()}
+ else:
+  before,match,after=title.partition(anchor)
+  if not match:raise ValueError('Cover title icon phrase must appear in the title')
+ prefix=tag('span',before,' class="cover-title-text"')
+ suffix=tag('span',after,' class="cover-title-text"')
+ brand=f'<span class="cover-title-brand"><img src="{text(image)}" alt="">{text(anchor)}</span>'
+ return f'<h1 class="cover-title-with-icon">{prefix}{brand}{suffix}</h1>'
+
 def items(values,name='span'):return ''.join(tag(name,v) for v in values)
 def bounded(values,low,high,label):
  if not low<=len(values)<=high:raise ValueError(f'{label} must contain {low}–{high} items; split dense content into another slide')
@@ -91,6 +111,8 @@ def body(slide):
 
 if not re.fullmatch(r'[a-z][a-z0-9-]{2,62}',D['id']):raise ValueError('id must be a unique lowercase project slug, 3–63 characters')
 if not D.get('slides'):raise ValueError('At least one slide is required')
+theme=D.get('theme')
+if theme not in (None,'APAC2026'):raise ValueError(f'Unknown deck theme: {theme}')
 
 # Persist generated identities so a page remains the same after rename, reorder or insertion.
 assigned_ids=False
@@ -118,14 +140,18 @@ for i,s in enumerate(D['slides']):
  brand_text=tag('span',brand)
  header=f'<header class="slide-header"><img class="brand" src="assets/huawei-logo.png" alt="HUAWEI">{brand_text}</header>'
  if s['type']=='cover':
-  backgrounds={'原山景':'assets/mountains.jpg','云山':'assets/yunshan.png','金沙':'assets/jinsha.png'}
-  background=s.get('background','原山景')
-  if background not in backgrounds:raise ValueError('Unknown cover background: '+background)
-  image=backgrounds[background]
+  landscape=''
+  if theme is None:
+   backgrounds={'原山景':'assets/mountains.jpg','云山':'assets/yunshan.png','金沙':'assets/jinsha.png'}
+   background=s.get('background','原山景')
+   if background not in backgrounds:raise ValueError('Unknown cover background: '+background)
+   image=backgrounds[background]
+   landscape=f'<div class="cover-landscape" style="background-image:linear-gradient(180deg,#f7f9fc 0%,#f7f9fcbd 18%,#f7f9fc00 43%),url(&quot;{image}&quot;)"></div>'
   eyebrow=tag('span',s.get('eyebrow','PRODUCT BRIEFING'))
   subtitle=tag('p',s.get('subtitle',''),' class="cover-subtitle"')
   tagline=tag('p',s.get('tagline','HUAWEI CLOUD'),' class="cover-english"')
-  content=header+f'<div class="cover-landscape" style="background-image:linear-gradient(180deg,#f7f9fc 0%,#f7f9fcbd 18%,#f7f9fc00 43%),url(&quot;{image}&quot;)"></div><div class="cover-copy"><div class="eyebrow"><span class="red-rule"></span>{eyebrow}</div>{tag("h1",title)}{subtitle}<div class="cover-line"></div>{tagline}</div><div class="cover-bottom"><span>PRODUCT BRIEFING</span>{brand_text}</div>'
+  heading=cover_heading(title,s.get('titleIcon'))
+  content=header+landscape+f'<div class="cover-copy"><div class="eyebrow"><span class="red-rule"></span>{eyebrow}</div>{heading}{subtitle}<div class="cover-line"></div>{tagline}</div><div class="cover-bottom"><span>PRODUCT BRIEFING</span>{brand_text}</div>'
   cls='cover'
  elif s['type']=='closing':
   thanks=s.get('thanks',{'zh':'','en':'Thank You'})
@@ -166,7 +192,8 @@ for i,s in enumerate(D['slides']):
  aria_en=english_data('en-aria-label',title,prefix=f'Slide {i+1}: ')
  slides.append(f'<section class="slide {cls}{" active" if i==0 else ""}" data-slide-id="{s["id"]}" data-title="{title_zh}"{title_en} data-section="{section_zh}"{section_en} aria-label="第 {i+1} 页：{title_zh}"{aria_en}>{content}</section>')
 
-shell=(ROOT/'content/shell.html').read_text(encoding='utf-8').replace('{{TITLE}}',text(D['title'])).replace('{{SLIDES}}','\n'.join(slides))
+theme_stylesheet='<link rel="stylesheet" href="css/apac2026.css">' if theme=='APAC2026' else ''
+shell=(ROOT/'content/shell.html').read_text(encoding='utf-8').replace('{{TITLE}}',text(D['title'])).replace('{{THEME_STYLESHEET}}',theme_stylesheet).replace('{{SLIDES}}','\n'.join(slides))
 config={'id':D['id'],'chapters':chapters}
 if not bilingual:config['bilingual']=False
 if bilingual and isinstance(D['title'],dict):config['titleEn']=D['title']['en']

@@ -28,6 +28,35 @@
   letter-spacing: -2px;
 }
 
+.cover .cover-copy h1.cover-title-with-icon {
+  font-size: 78px;
+  line-height: 1.2;
+}
+
+.english-deck .cover .cover-copy h1.cover-title-with-icon {
+  max-width: 1200px;
+  font-size: 76px;
+}
+
+.cover h1 :is(.cover-title-text, .cover-title-brand) {
+  color: inherit;
+  font-family: inherit;
+  letter-spacing: inherit;
+}
+
+.cover-title-brand {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.cover-title-brand img {
+  width: .66em;
+  height: .78em;
+  margin-inline-end: .2em;
+  object-fit: contain;
+  vertical-align: -.045em;
+}
+
 .heading h2 {
   margin-top: 0;
 }

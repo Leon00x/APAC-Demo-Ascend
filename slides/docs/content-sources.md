@@ -1,5 +1,7 @@
 # 内容来源
 
+- APAC2026 封面、正文底图及活动标识来自 `huawei-product-slides` 的 INSPIRE APAC 2026 主题素材。
+
 - [ppt.md](../../ppt.md) 提供五页结构、架构、现场提示词、录屏章节和附录高亮。
 - [README.md](../../README.md) 和 [AGENTS.md](../../AGENTS.md) 提供部署区域、规格、云上资产和 hcloud 方式。
 - [guide.md](../../guide.md) 提供已记录的部署结果、调用路径与响应验收条件。

@@ -82,7 +82,7 @@ First show the resource plan, an ASCII architecture diagram, and the main deploy
           <h3 data-en-text="Test the API">验证推理接口</h3>
           <button class="copy-prompt" type="button" data-copy-prompt aria-label="复制接口验证提示词" data-en-aria-label="Copy API test prompt"><span data-en-text="Copy prompt">复制提示词</span></button>
         </div>
-        <pre class="prompt-text" data-en-text="Give me the full curl command for the deployed Qwen3-0.6B /v1/chat/completions endpoint. Use the ModelArts HTTP gateway prefix and set chat_template_kwargs.enable_thinking to false. Run it and confirm the response contains a model reply.">请给出调用刚部署的 Qwen3-0.6B 在线服务的完整 curl 示例。使用 ModelArts 的 HTTP 网关前缀和 /v1/chat/completions，将 chat_template_kwargs.enable_thinking 设为 false，并执行一次，确认返回模型正文。</pre>
+        <pre class="prompt-text" data-en-text="Give me the full curl command for the deployed Qwen3-0.6B /v1/chat/completions endpoint, including the ModelArts HTTP gateway prefix. Run it once and confirm the response contains a model reply.">请给出调用刚部署的 Qwen3-0.6B 在线服务的完整 curl 示例，包含 ModelArts 的 HTTP 网关前缀和 /v1/chat/completions。执行一次，确认返回模型正文。</pre>
         <p class="prompt-result" data-en-text="Check for HTTP 200 and non-empty choices[0].message.content.">检查 HTTP 200，并确认 choices[0].message.content 有正文。</p>
       </article>
       <article class="prompt-card">
@@ -90,7 +90,7 @@ First show the resource plan, an ASCII architecture diagram, and the main deploy
           <h3 data-en-text="Connect the local Chatbot">接入本地 Chatbot</h3>
           <button class="copy-prompt" type="button" data-copy-prompt aria-label="复制 Chatbot 接入提示词" data-en-aria-label="Copy Chatbot setup prompt"><span data-en-text="Copy prompt">复制提示词</span></button>
         </div>
-        <pre class="prompt-text" data-en-text="Set model.baseUrl in chatbotdemo/config.json to the service's HTTP gateway URL ending in /v1. Set model.model to Qwen3-0.6B, leave apiKey empty, and disable thinking in model.extraBody. Start the app and use the built-in browser to verify a streamed chat reply.">在 chatbotdemo/config.json 中把 model.baseUrl 指向该服务以 /v1 结尾的 HTTP 网关地址，model.model 设为 Qwen3-0.6B，apiKey 留空，在 model.extraBody 关闭思考模式。启动应用并用内置浏览器验证流式回复。</pre>
+        <pre class="prompt-text" data-en-text="Set model.baseUrl in chatbotdemo/config.json to the service's HTTP gateway URL ending in /v1. Set model.model to Qwen3-0.6B and leave apiKey empty. Start the app and use the built-in browser to verify a streamed chat reply.">在 chatbotdemo/config.json 中把 model.baseUrl 指向该服务以 /v1 结尾的 HTTP 网关地址，model.model 设为 Qwen3-0.6B，apiKey 留空。启动应用并用内置浏览器验证流式回复。</pre>
         <p class="prompt-result" data-en-text="Send a message and confirm the browser displays a streamed reply.">在浏览器发一条消息，确认页面显示流式回复。</p>
       </article>
     </div>

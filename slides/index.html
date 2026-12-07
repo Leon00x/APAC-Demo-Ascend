@@ -1,14 +1,18 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>用 CodeArts Agent 在昇腾上部署大模型</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>用 CodeArts Agent 在 Huawei NPU 上部署大模型</title>
 <link rel="icon" href="assets/huawei-logo.png">
 <link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/english.css">
 <script defer src="js/config.js"></script><script defer src="js/navigation.js"></script><script defer src="js/app.js"></script><script defer src="js/translations.js"></script><script defer src="js/language.js"></script><script defer src="js/scenes.js"></script>
 <link rel="stylesheet" href="css/ascend-demo.css">
+<link rel="stylesheet" href="css/apac2026.css">
 <script defer src="js/scenario-switcher.js"></script><script defer src="js/ascend-demo.js"></script>
-</head><body><main id="viewport" aria-label="用 CodeArts Agent 在昇腾上部署大模型"><div id="deck"><section class="slide cover active" data-slide-id="cover" data-title="用 CodeArts Agent
-在昇腾上部署大模型" data-title-en="Deploy an LLM on Ascend with CodeArts Agent" data-section="开场" aria-label="第 1 页：用 CodeArts Agent
-在昇腾上部署大模型" data-en-aria-label="Slide 1: Deploy an LLM on Ascend with CodeArts Agent"><header class="slide-header"><img class="brand" src="assets/huawei-logo.png" alt="HUAWEI"><span>HUAWEI CLOUD</span></header><div class="cover-landscape" style="background-image:linear-gradient(180deg,#f7f9fc 0%,#f7f9fcbd 18%,#f7f9fc00 43%),url(&quot;assets/yunshan.png&quot;)"></div><div class="cover-copy"><div class="eyebrow"><span class="red-rule"></span><span></span></div><h1 data-en-text="Deploy an LLM on Ascend with CodeArts Agent">用 CodeArts Agent
-在昇腾上部署大模型</h1><p class="cover-subtitle"></p><div class="cover-line"></div><p class="cover-english"></p></div><div class="cover-bottom"><span>PRODUCT BRIEFING</span><span>HUAWEI CLOUD</span></div></section>
+</head><body><main id="viewport" aria-label="用 CodeArts Agent 在 Huawei NPU 上部署大模型"><div id="deck"><section class="slide cover active" data-slide-id="cover" data-title="用 CodeArts Agent
+在 Huawei NPU 上部署大模型" data-title-en="Deploy an LLM on Huawei NPU
+with CodeArts Agent" data-section="开场" aria-label="第 1 页：用 CodeArts Agent
+在 Huawei NPU 上部署大模型" data-en-aria-label="Slide 1: Deploy an LLM on Huawei NPU
+with CodeArts Agent"><header class="slide-header"><img class="brand" src="assets/huawei-logo.png" alt="HUAWEI"><span>HUAWEI CLOUD</span></header><div class="cover-copy"><div class="eyebrow"><span class="red-rule"></span><span></span></div><h1 class="cover-title-with-icon"><span class="cover-title-text" data-en-text="Deploy an LLM on Huawei NPU
+with ">用 </span><span class="cover-title-brand"><img src="assets/codearts-agent-icon.png" alt="">CodeArts Agent</span><span class="cover-title-text" data-en-text="">
+在 Huawei NPU 上部署大模型</span></h1><p class="cover-subtitle"></p><div class="cover-line"></div><p class="cover-english"></p></div><div class="cover-bottom"><span>PRODUCT BRIEFING</span><span>HUAWEI CLOUD</span></div></section>
 <section class="slide kit-slide" data-slide-id="architecture" data-title="Live Demo 说明" data-title-en="Live Demo Overview" data-section="Live Demo 说明" data-section-en="Live Demo Overview" aria-label="第 2 页：Live Demo 说明" data-en-aria-label="Slide 2: Live Demo Overview"><header class="slide-header"><img class="brand" src="assets/huawei-logo.png" alt="HUAWEI"><span>HUAWEI CLOUD</span></header><div class="heading"><div class="eyebrow"></div><h2 data-en-text="Live Demo Overview">Live Demo 说明</h2><p></p></div><div class="kit-body"><div class="architecture-layout">
   <div class="architecture-map" data-architecture>
     <div class="arch-cloud">
@@ -221,7 +225,7 @@ First show the resource plan, an ASCII architecture diagram, and the main deploy
           <h3 data-en-text="Test the API">验证推理接口</h3>
           <button class="copy-prompt" type="button" data-copy-prompt aria-label="复制接口验证提示词" data-en-aria-label="Copy API test prompt"><span data-en-text="Copy prompt">复制提示词</span></button>
         </div>
-        <pre class="prompt-text" data-en-text="Give me the full curl command for the deployed Qwen3-0.6B /v1/chat/completions endpoint. Use the ModelArts HTTP gateway prefix and set chat_template_kwargs.enable_thinking to false. Run it and confirm the response contains a model reply.">请给出调用刚部署的 Qwen3-0.6B 在线服务的完整 curl 示例。使用 ModelArts 的 HTTP 网关前缀和 /v1/chat/completions，将 chat_template_kwargs.enable_thinking 设为 false，并执行一次，确认返回模型正文。</pre>
+        <pre class="prompt-text" data-en-text="Give me the full curl command for the deployed Qwen3-0.6B /v1/chat/completions endpoint, including the ModelArts HTTP gateway prefix. Run it once and confirm the response contains a model reply.">请给出调用刚部署的 Qwen3-0.6B 在线服务的完整 curl 示例，包含 ModelArts 的 HTTP 网关前缀和 /v1/chat/completions。执行一次，确认返回模型正文。</pre>
         <p class="prompt-result" data-en-text="Check for HTTP 200 and non-empty choices[0].message.content.">检查 HTTP 200，并确认 choices[0].message.content 有正文。</p>
       </article>
       <article class="prompt-card">
@@ -229,7 +233,7 @@ First show the resource plan, an ASCII architecture diagram, and the main deploy
           <h3 data-en-text="Connect the local Chatbot">接入本地 Chatbot</h3>
           <button class="copy-prompt" type="button" data-copy-prompt aria-label="复制 Chatbot 接入提示词" data-en-aria-label="Copy Chatbot setup prompt"><span data-en-text="Copy prompt">复制提示词</span></button>
         </div>
-        <pre class="prompt-text" data-en-text="Set model.baseUrl in chatbotdemo/config.json to the service's HTTP gateway URL ending in /v1. Set model.model to Qwen3-0.6B, leave apiKey empty, and disable thinking in model.extraBody. Start the app and use the built-in browser to verify a streamed chat reply.">在 chatbotdemo/config.json 中把 model.baseUrl 指向该服务以 /v1 结尾的 HTTP 网关地址，model.model 设为 Qwen3-0.6B，apiKey 留空，在 model.extraBody 关闭思考模式。启动应用并用内置浏览器验证流式回复。</pre>
+        <pre class="prompt-text" data-en-text="Set model.baseUrl in chatbotdemo/config.json to the service's HTTP gateway URL ending in /v1. Set model.model to Qwen3-0.6B and leave apiKey empty. Start the app and use the built-in browser to verify a streamed chat reply.">在 chatbotdemo/config.json 中把 model.baseUrl 指向该服务以 /v1 结尾的 HTTP 网关地址，model.model 设为 Qwen3-0.6B，apiKey 留空。启动应用并用内置浏览器验证流式回复。</pre>
         <p class="prompt-result" data-en-text="Send a message and confirm the browser displays a streamed reply.">在浏览器发一条消息，确认页面显示流式回复。</p>
       </article>
     </div>

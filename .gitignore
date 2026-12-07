@@ -1,8 +1,5 @@
-# IDE / local tooling
-.codeartsdoer/
-.agents/
-.arts/
-.security/
+# Hidden directories and macOS metadata
+.*/
 .DS_Store
 
 
@@ -11,7 +8,6 @@ node_modules/
 *.log
 
 # Terraform
-.terraform/
 *.tfstate
 *.tfstate.*
 *.tfplan

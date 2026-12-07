@@ -1,8 +1,9 @@
 {
   "id": "ascend-codearts-live-demo",
+  "theme": "APAC2026",
   "title": {
-    "zh": "用 CodeArts Agent 在昇腾上部署大模型",
-    "en": "Deploy an LLM on Ascend with CodeArts Agent"
+    "zh": "用 CodeArts Agent 在 Huawei NPU 上部署大模型",
+    "en": "Deploy an LLM on Huawei NPU with CodeArts Agent"
   },
   "brandLabel": "HUAWEI CLOUD",
   "footer": "CodeArts Agent  /  ModelArts  /  Qwen3-0.6B",
@@ -54,8 +55,12 @@
       "type": "cover",
       "section": "开场",
       "title": {
-        "zh": "用 CodeArts Agent\n在昇腾上部署大模型",
-        "en": "Deploy an LLM on Ascend with CodeArts Agent"
+        "zh": "用 CodeArts Agent\n在 Huawei NPU 上部署大模型",
+        "en": "Deploy an LLM on Huawei NPU\nwith CodeArts Agent"
+      },
+      "titleIcon": {
+        "image": "assets/codearts-agent-icon.png",
+        "before": "CodeArts Agent"
       },
       "eyebrow": "",
       "tagline": "",
