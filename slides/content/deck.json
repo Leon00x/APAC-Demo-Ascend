@@ -74,8 +74,8 @@
         "en": "Live Demo Overview"
       },
       "title": {
-        "zh": "Live Demo 说明",
-        "en": "Live Demo Overview"
+        "zh": "使用 CodeArts 在 Huawei NPU 上部署LLM",
+        "en": "Deploy an LLM on Huawei NPU with CodeArts"
       },
       "eyebrow": "",
       "fragment": "content/architecture.html"
