@@ -39,7 +39,7 @@ with ">用 </span><span class="cover-title-brand"><img src="assets/codearts-agen
     </div>
     <div class="arch-node arch-compute">
       <img class="arch-server" src="assets/huawei-npu-server.png" alt="">
-      <div><strong>Huawei NPU</strong><span>vLLM-Ascend</span></div>
+      <div><strong>Huawei NPU</strong><span>vLLM</span></div>
     </div>
     <div class="arch-node arch-agent">
       <img class="arch-product-icon" src="assets/codearts-agent-icon.png" alt="">
@@ -116,7 +116,7 @@ with ">用 </span><span class="cover-title-brand"><img src="assets/codearts-agen
   <aside class="architecture-values">
     <section class="architecture-summary">
       <h3 data-en-text="What the demo shows">演示内容</h3>
-      <p data-en-text="Deploy an LLM on Ascend with CodeArts Agent and ModelArts. Test the reply in a local Chatbot.">用 CodeArts Agent 在 ModelArts 上基于昇腾部署 LLM，通过本地 Chatbot 验证模型回复。</p>
+      <p data-en-text="Deploy an LLM on Huawei NPU with CodeArts Agent and ModelArts. Test the reply in a local Chatbot.">用 CodeArts Agent 在 ModelArts 上的 Huawei NPU 部署 LLM，通过本地 Chatbot 验证模型回复。</p>
     </section>
     <section class="architecture-benefits">
       <h3 data-en-text="Compared with manual deployment">相比手动部署</h3>
@@ -186,7 +186,7 @@ First show the resource plan, an ASCII architecture diagram, and the main deploy
             <span class="deploy-step-icon"><img src="assets/codearts-agent-icon.png" alt="CodeArts Agent" width="25" height="29"></span>
             <div>
               <strong data-en-text="Read the rules and draft a plan">读取约定并给出方案</strong>
-              <small data-en-text="Read AGENTS.md and the deployment skill. Check the region and existing assets, then propose a one-card Ascend 910B setup, an architecture, and deployment steps.">读取 AGENTS.md 和部署 Skill，核对区域与预置资产，给出昇腾 910B 单机单卡方案、架构图和部署步骤。</small>
+              <small data-en-text="Read AGENTS.md and the deployment skill. Check the region and existing assets, then propose a single-card Huawei NPU setup, an architecture, and deployment steps.">读取 AGENTS.md 和部署 Skill，核对区域与预置资产，给出 Huawei NPU 单机单卡方案、架构图和部署步骤。</small>
             </div>
           </li>
           <li class="deploy-approval">
@@ -275,7 +275,7 @@ First show the resource plan, an ASCII architecture diagram, and the main deploy
       <tr class="appendix-live">
         <td>1</td><th scope="row" data-en-text="Plan">规划方案</th>
         <td data-en-text="Confirm the model, hardware, and deployment topology.">确认模型、资源规格与部署形式。</td>
-        <td><strong class="appendix-status" data-en-text="Live">现场执行</strong><span data-en-text="Qwen3-0.6B · one Ascend 910B card">Qwen3-0.6B · 昇腾 910B 单机单卡</span></td>
+        <td><strong class="appendix-status" data-en-text="Live">现场执行</strong><span data-en-text="Qwen3-0.6B · one Huawei NPU">Qwen3-0.6B · Huawei NPU 单机单卡</span></td>
       </tr>
       <tr>
         <td>2</td><th scope="row" data-en-text="Weights">权重准备</th>
@@ -284,7 +284,7 @@ First show the resource plan, an ASCII architecture diagram, and the main deploy
       </tr>
       <tr>
         <td>3</td><th scope="row" data-en-text="Image">镜像准备</th>
-        <td data-en-text="Select the vLLM-Ascend image and push it to SWR.">选择 vLLM-Ascend 镜像并推送 SWR。</td>
+        <td data-en-text="Select the vLLM inference image and push it to SWR.">选择 vLLM 推理镜像并推送 SWR。</td>
         <td><strong class="appendix-status" data-en-text="Reused">复用</strong><span data-en-text="Arm64 image in SWR">SWR arm64 镜像</span></td>
       </tr>
       <tr>
