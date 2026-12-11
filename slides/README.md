@@ -4,7 +4,7 @@
 
 ## 接入 P3 录屏
 
-把视频命名为 `demo.mp4`，放到要打开的 HTML 文件旁边。项目根目录的 `Guidance.html` 读取根目录的 `demo.mp4`。预览 `slides/index.html` 时，视频放在 `slides/` 下。打开第四页即可使用播放器控制播放、拖动进度和全屏。
+录屏源文件为 `assets/demo.mp4`。在本目录运行 `npm run export:html` 会把视频内嵌到 `dist/exports/presentation.html`。将导出文件复制到项目根目录并命名为 `Guidance.html`，即可用这一个文件离线播放。第四页支持拖动进度、全屏和循环播放。
 
 ## 只改内容
 

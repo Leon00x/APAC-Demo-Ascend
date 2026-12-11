@@ -7,7 +7,7 @@ import path from 'node:path';
 import {tmpdir} from 'node:os';
 const python=process.env.PYTHON_EXECUTABLE||'python3';
 execFileSync(python,['tools/render.py']);execFileSync(python,['tools/build.py']);
-test('offline bundle contains all runtime code and local images',async()=>{
+test('offline bundle contains all runtime code, local images and the recording',async()=>{
  const html=await readFile('dist/offline/presentation.html','utf8');
  assert.ok(html.includes('global.DeckNavigation'));assert.ok(html.includes('window.DeckConfig'));assert.ok(html.includes('window.DeckI18n'));
  assert.ok(html.includes('data:image/png;base64,'));const deck=JSON.parse(await readFile('content/deck.json','utf8'));
@@ -21,6 +21,8 @@ test('offline bundle contains all runtime code and local images',async()=>{
  }
  assert.ok(!/<script[^>]+src="js\//.test(html));assert.ok(!/<link rel="stylesheet" href="css\//.test(html));
  assert.ok(!/assets\/[A-Za-z0-9_-]+\.(png|jpg|svg)/.test(html));
+ const recording=await readFile('assets/demo.mp4');
+ assert.ok(html.includes('data-recording-src="data:video/mp4;base64,'+recording.toString('base64')+'"'));
 });
 
 test('HTML export CLI accepts output paths with spaces and embeds every page',async()=>{
